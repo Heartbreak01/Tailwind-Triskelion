@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta
+        name="description"
+        content="Proyek akademik profil perusahaan fiktif Triskelion Security Group."
+    >
+
+    <title>Beranda | Triskelion Security Group</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: '#101f2b',
+                        dark: '#09131b',
+                        gold: '#d1af6b',
+                        paper: '#f3f5f6',
+                        ink: '#243743',
+                    },
+                    fontFamily: {
+                        sans: ['Arial', 'Helvetica', 'sans-serif'],
+                    },
+                },
+            },
+        };
+    </script>
+    <script src="lang.js" defer></script>
+</head>
+
+<body class="m-0 font-sans text-ink text-[18px] leading-[1.8] bg-paper">
+
+    <!-- Skip Link -->
+    <a
+        class="fixed -top-[100px] left-[10px] bg-white text-dark p-3 z-[100] focus:top-[10px] focus-visible:outline-[3px] focus-visible:outline-[#2983b5] focus-visible:outline-offset-4"
+        href="#konten"
+        data-i18n="nav.skip"
+    >
+        Lewati ke konten
+    </a>
+
+    <!-- Header dan Navigasi -->
+    <header class="relative z-[100] bg-dark text-white border-b-[3px] border-gold">
+        <div class="w-[min(1120px,90%)] mx-auto flex flex-col md:flex-row justify-between items-start md:items-center gap-6 py-5 flex-wrap">
+
+            <a class="text-white no-underline text-[24px] font-bold tracking-[2px] leading-[1.3] focus-visible:outline-[3px] focus-visible:outline-[#2983b5] focus-visible:outline-offset-4" href="index.html">
+                TRISKELION
+                <span class="block text-gold text-[13px] tracking-[3px]">SECURITY GROUP</span>
+            </a>
+
+            <nav class="flex flex-wrap gap-2 w-full md:w-auto" aria-label="Navigasi utama" data-i18n-aria="nav.aria">
+                <a
+                    class="text-[#e4e9ed] no-underline px-4 py-2.5 text-[17px] rounded-[3px] transition-colors duration-200 hover:bg-gold hover:text-dark aria-[current=page]:bg-gold aria-[current=page]:text-dark focus-visible:outline-[3px] focus-visible:outline-[#2983b5] focus-visible:outline-offset-4"
+                    href="index.html"
+                    aria-current="page"
+                    data-i18n="nav.home"
+                >Beranda</a>
+                <a
+                    class="text-[#e4e9ed] no-underline px-4 py-2.5 text-[17px] rounded-[3px] transition-colors duration-200 hover:bg-gold hover:text-dark aria-[current=page]:bg-gold aria-[current=page]:text-dark focus-visible:outline-[3px] focus-visible:outline-[#2983b5] focus-visible:outline-offset-4"
+                    href="profil.html"
+                    data-i18n="nav.profile"
+                >Profil</a>
+                <a
+                    class="text-[#e4e9ed] no-underline px-4 py-2.5 text-[17px] rounded-[3px] transition-colors duration-200 hover:bg-gold hover:text-dark aria-[current=page]:bg-gold aria-[current=page]:text-dark focus-visible:outline-[3px] focus-visible:outline-[#2983b5] focus-visible:outline-offset-4"
+                    href="layanan.html"
+                    data-i18n="nav.services"
+                >Layanan</a>
+            </nav>
+
+            <div class="lang-dropdown relative w-full md:w-auto md:ml-auto mt-2.5 md:mt-0 z-[100]" id="lang-dropdown">
+                <button
+                    type="button"
+                    class="lang-trigger flex items-center justify-between md:justify-start gap-2 w-full md:w-auto bg-white/[0.08] text-white border border-gold/45 rounded-[5px] px-3.5 py-2 font-sans text-[15px] font-bold tracking-[1px] cursor-pointer transition-colors duration-200 hover:bg-gold/[0.22] hover:border-gold focus-visible:bg-gold/[0.22] focus-visible:border-gold focus-visible:outline-none"
+                    id="lang-trigger"
+                    aria-haspopup="listbox"
+                    aria-expanded="false"
+                    aria-label="Pilih Bahasa"
+                >
+                    <span class="flex items-center gap-2">
+                        <img
+                            class="lang-current-flag w-6 h-4 object-cover rounded-[2px] shadow-[0_0_0_1px_rgba(255,255,255,0.25)] block"
+                            id="lang-current-flag"
+                            src="https://flagcdn.com/w40/id.png"
+                            alt="Indonesia"
+                            width="24"
+                            height="16"
+                        >
+                        <span class="lang-current-label text-gold min-w-[22px] text-left" id="lang-current-label">ID</span>
+                    </span>
+                    <span class="lang-caret text-[12px] text-[#c8d4db] transition-transform duration-200 [.open_&]:rotate-180" aria-hidden="true">▾</span>
+                </button>
+
+                <div
+                    class="lang-menu hidden [&:not([hidden])]:block absolute top-[calc(100%+8px)] left-0 md:left-auto right-0 z-[999] min-w-0 md:min-w-[240px] max-h-[350px] overflow-y-auto bg-dark border border-gold/35 rounded-[6px] p-1.5 shadow-[0_10px_30px_rgba(0,0,0,0.5)]"
+                    id="lang-menu"
+                    role="listbox"
+                    aria-label="Pilih Bahasa"
+                    hidden
+                ></div>
+            </div>
+
+        </div>
+    </header>
+
+    <!-- Konten Utama -->
+    <main id="konten">
+
+        <!-- Hero Section dengan Slideshow -->
+        <section class="relative flex items-center min-h-[600px] md:min-h-[900px] py-[60px] md:py-[80px] overflow-hidden isolate bg-navy text-white">
+
+            <div class="hero-slideshow absolute inset-0 -z-[2]" aria-hidden="true">
+                <div
+                    class="hero-slide slide-1 active absolute inset-0 bg-cover bg-center bg-no-repeat opacity-0 scale-100 transition-[opacity,transform] duration-[1500ms] ease-in-out [&.active]:opacity-100 [&.active]:scale-[1.08] [&.active]:duration-[7000ms] [&.active]:ease-linear"
+                    style="background-image: url('./assets/Triskelion.jpg');"
+                ></div>
+                <div
+                    class="hero-slide slide-2 absolute inset-0 bg-cover bg-center bg-no-repeat opacity-0 scale-100 transition-[opacity,transform] duration-[1500ms] ease-in-out [&.active]:opacity-100 [&.active]:scale-[1.08] [&.active]:duration-[7000ms] [&.active]:ease-linear"
+                    style="background-image: url('./assets/Triskelion-2.jpg');"
+                ></div>
+                <div
+                    class="hero-slide slide-3 absolute inset-0 bg-cover bg-center bg-no-repeat opacity-0 scale-100 transition-[opacity,transform] duration-[1500ms] ease-in-out [&.active]:opacity-100 [&.active]:scale-[1.08] [&.active]:duration-[7000ms] [&.active]:ease-linear"
+                    style="background-image: url('./assets/Triskelion-3.jpg');"
+                ></div>
+            </div>
+
+            <div
+                class="hero-overlay absolute inset-0 -z-[1] pointer-events-none"
+                style="background: linear-gradient(90deg, rgba(9, 19, 27, 0.94) 0%, rgba(9, 19, 27, 0.78) 38%, rgba(9, 19, 27, 0.40) 68%, rgba(9, 19, 27, 0.20) 100%);"
+            ></div>
+
+            <div class="relative z-[1] w-[min(1120px,90%)] mx-auto">
+
+                <p class="text-[15px] tracking-[2px] uppercase font-bold mb-2.5 text-gold" data-i18n="hero.eyebrow">Mitra keamanan internasional</p>
+
+                <h1 class="max-w-[800px] text-[clamp(34px,6vw,68px)] leading-[1.1] my-[18px] mb-6 text-white font-bold">
+                    <span data-i18n="hero.title1">Keamanan terencana.</span><br>
+                    <span data-i18n="hero.title2">Perlindungan berintegritas.</span>
+                </h1>
+
+                <p class="max-w-[580px] text-[#e1e8ed] text-[17px] md:text-[19px] leading-[1.85]" data-i18n="hero.desc">
+                    Triskelion Security Group adalah perusahaan
+                    yang bergerak di bidang keamanan internasional dan
+                    Private Military Contractor (PMC), dengan
+                    fokus pada perlindungan personel, pengamanan
+                    fasilitas, dan konsultasi risiko.
+                </p>
+
+                <div class="flex flex-wrap gap-3 mt-6">
+                    <a
+                        class="inline-block bg-gold text-dark px-7 py-3.5 no-underline font-bold text-[17px] rounded-[3px] transition-colors duration-200 hover:bg-[#e3c88f] focus-visible:outline-[3px] focus-visible:outline-[#2983b5] focus-visible:outline-offset-4"
+                        href="profil.html"
+                        data-i18n="hero.cta"
+                    >
+                        Kenali Perusahaan
+                    </a>
+
+                    <!-- Tombol CTA WhatsApp -->
+                    <a
+                        class="inline-flex items-center gap-2 bg-[#25D366] text-dark px-6 py-3.5 no-underline font-bold text-[17px] rounded-[3px] transition-colors duration-200 hover:bg-[#3ee07a] focus-visible:outline-[3px] focus-visible:outline-[#2983b5] focus-visible:outline-offset-4"
+                        href="https://wa.me/6287785397490?text=Halo%20Triskelion%20Security%20Group%2C%20saya%20ingin%20berkonsultasi%20mengenai%20layanan%20keamanan."
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        data-i18n="hero.cta_wa"
+                    >
+                        Hubungi via WhatsApp
+                    </a>
+
+                    <!-- Tombol CTA Email -->
+                    <a
+                        class="inline-flex items-center gap-2 bg-transparent text-white border-2 border-gold px-6 py-3 no-underline font-bold text-[17px] rounded-[3px] transition-colors duration-200 hover:bg-gold hover:text-dark focus-visible:outline-[3px] focus-visible:outline-[#2983b5] focus-visible:outline-offset-4"
+                        href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=info@triskelion.gmail&amp;su=Konsultasi%20Layanan%20Triskelion"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        data-i18n="hero.cta_email"
+                    >
+                        Kirim Email
+                    </a>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Tentang Kami -->
+        <section
+            class="relative text-white min-h-0 md:min-h-[700px] lg:min-h-[1100px] py-[80px] md:py-[70px] flex items-center bg-cover bg-center bg-no-repeat bg-scroll lg:bg-fixed bg-navy"
+            style="background-image: linear-gradient(rgba(16, 31, 43, 0.60), rgba(16, 31, 43, 0.60)), url('./assets/about.jpg');"
+        >
+            <div class="w-[min(1120px,90%)] mx-auto grid grid-cols-1 md:grid-cols-[1.1fr_1fr] gap-6 md:gap-12 items-center">
+
+                <div>
+                    <p class="text-[15px] tracking-[2px] uppercase font-bold mb-2.5 text-gold" data-i18n="about.eyebrow">Tentang kami</p>
+
+                    <h2 class="text-[32px] md:text-[34px] lg:text-[44px] leading-[1.2] mt-0 text-white font-bold" data-i18n="about.title">
+                        Mendukung aktivitas di lingkungan
+                        yang menantang.
+                    </h2>
+                </div>
+
+                <div>
+                    <p class="mt-0 mb-4 text-[17px] md:text-[19px] leading-[1.85] text-[#dce3e7]" data-i18n="about.p1">
+                        Triskelion membantu organisasi internasional,
+                        perusahaan, dan lembaga kemanusiaan
+                        merencanakan kebutuhan keamanan dengan
+                        pendekatan yang terukur.
+                    </p>
+
+                    <p class="mt-0 mb-4 text-[17px] md:text-[19px] leading-[1.85] text-[#dce3e7]" data-i18n="about.p2">
+                        Ruang lingkup profil meliputi asesmen risiko,
+                        perlindungan defensif, dukungan logistik,
+                        dan pelatihan keselamatan. Seluruh layanan
+                        digambarkan dengan mengutamakan kepatuhan
+                        hukum dan penghormatan hak asasi manusia.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Kapabilitas Utama -->
+        <section
+            class="relative text-white min-h-0 md:min-h-[700px] lg:min-h-[1100px] py-[80px] md:py-[70px] flex items-center bg-cover bg-center bg-no-repeat bg-scroll lg:bg-fixed bg-dark"
+            style="background-image: linear-gradient(rgba(16, 31, 43, 0.60), rgba(16, 31, 43, 0.60)), url('./assets/Kapabilitas.jpg');"
+        >
+            <div class="w-[min(1120px,90%)] mx-auto">
+
+                <p class="text-[15px] tracking-[2px] uppercase font-bold mb-2.5 text-gold" data-i18n="cap.eyebrow">Kapabilitas utama</p>
+
+                <h2 class="text-[32px] md:text-[34px] lg:text-[44px] leading-[1.2] mt-0 text-white font-bold" data-i18n="cap.title">Perlindungan yang terintegrasi</h2>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8">
+
+                    <article class="p-[26px] md:p-8 bg-white/10 backdrop-blur-[8px] border border-white/20 border-t-[3px] border-t-gold rounded-[4px] text-white">
+                        <span class="text-[15px] text-[#f0d9a8] font-bold tracking-[2px]" data-i18n="cap.card1.num">01 / PERLINDUNGAN</span>
+                        <h3 class="mt-2.5 mb-3 text-[26px] leading-[1.35] text-gold font-bold" data-i18n="cap.card1.title">Pengamanan Personel</h3>
+                        <p class="mb-0 text-[18px] leading-[1.75] text-[#e1e8ed]" data-i18n="cap.card1.desc">
+                            Perencanaan perlindungan personel dan
+                            pendampingan perjalanan untuk kebutuhan
+                            organisasi.
+                        </p>
+                    </article>
+
+                    <article class="p-[26px] md:p-8 bg-white/10 backdrop-blur-[8px] border border-white/20 border-t-[3px] border-t-gold rounded-[4px] text-white">
+                        <span class="text-[15px] text-[#f0d9a8] font-bold tracking-[2px]" data-i18n="cap.card2.num">02 / RISIKO</span>
+                        <h3 class="mt-2.5 mb-3 text-[26px] leading-[1.35] text-gold font-bold" data-i18n="cap.card2.title">Konsultasi Risiko</h3>
+                        <p class="mb-0 text-[18px] leading-[1.75] text-[#e1e8ed]" data-i18n="cap.card2.desc">
+                            Identifikasi risiko dan penyusunan
+                            rekomendasi keamanan bagi fasilitas
+                            maupun kegiatan.
+                        </p>
+                    </article>
+
+                    <article class="p-[26px] md:p-8 bg-white/10 backdrop-blur-[8px] border border-white/20 border-t-[3px] border-t-gold rounded-[4px] text-white">
+                        <span class="text-[15px] text-[#f0d9a8] font-bold tracking-[2px]" data-i18n="cap.card3.num">03 / KESIAPSIAGAAN</span>
+                        <h3 class="mt-2.5 mb-3 text-[26px] leading-[1.35] text-gold font-bold" data-i18n="cap.card3.title">Pelatihan Keselamatan</h3>
+                        <p class="mb-0 text-[18px] leading-[1.75] text-[#e1e8ed]" data-i18n="cap.card3.desc">
+                            Program kesadaran situasional,
+                            komunikasi darurat, dan kesiapsiagaan
+                            keselamatan.
+                        </p>
+                    </article>
+
+                </div>
+
+                <a
+                    class="inline-block bg-gold text-dark px-7 py-3.5 no-underline font-bold text-[18px] rounded-[3px] mt-[18px] transition-colors duration-200 hover:bg-[#e3c88f] focus-visible:outline-[3px] focus-visible:outline-[#2983b5] focus-visible:outline-offset-4"
+                    href="layanan.html"
+                    data-i18n="cap.cta"
+                >
+                    Lihat Rincian Layanan
+                </a>
+
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-[#c8d4db] py-[30px] text-[15px]">
+        <div class="w-[min(1120px,90%)] mx-auto flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+
+            <div>
+                <p class="my-1.5" data-i18n="footer.copy">© 2026 Triskelion Security Group — A Triskelion Corporation Subsidiaries.</p>
+                <p class="my-1.5" data-i18n="footer.credit">
+                    Created by Heartbreak_0_1 / Jean Michel
+                </p>
+            </div>
+
+            <p class="my-1.5">
+                <a class="text-gold focus-visible:outline-[3px] focus-visible:outline-[#2983b5] focus-visible:outline-offset-4" href="profil.html#kontak" data-i18n="footer.contact">Kontak simulasi</a>
+                ·
+                <a class="text-gold focus-visible:outline-[3px] focus-visible:outline-[#2983b5] focus-visible:outline-offset-4" href="layanan.html" data-i18n="footer.services">Layanan</a>
+            </p>
+
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const slides = document.querySelectorAll(".hero-slide");
+
+            if (slides.length <= 1) return;
+
+            const reduceMotion = window.matchMedia(
+                "(prefers-reduced-motion: reduce)"
+            ).matches;
+
+            if (reduceMotion) return;
+
+            let currentSlide = 0;
+
+            setInterval(function () {
+                slides[currentSlide].classList.remove("active");
+                currentSlide = (currentSlide + 1) % slides.length;
+                slides[currentSlide].classList.add("active");
+            }, 6000);
+        });
+    </script>
+</body>
+</html>
